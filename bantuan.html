@@ -1,0 +1,178 @@
+<!--
+  ============================================================================
+  Nama Aplikasi : ENJIN - AI Vehicle Diagnostic & Service Platform
+  Nama Modul    : Layar Bantuan Darurat 24/7 / Roadside Assistance (bantuan.html)
+  Versi         : v1.0
+  Tim Pencipta  : Marvel Ardo Guritno, Raditya Yusuf Tri Arnindra,
+                  Sayf Istighfarotul Jihad, Almer Muhammad Fahrizal
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENJIN — Bantuan Darurat 24/7</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>(function(){var m=new URLSearchParams(location.search).get("theme"),n=(window.name||"").match(/ENJIN_THEME=(light|dark)/),s=null;try{s=localStorage.getItem("enjin_theme_mode")}catch(e){}var t=(m==="light"||m==="dark")?m:(s==="light"||s==="dark")?s:(n?n[1]:"dark");document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("enjin_theme_mode",t)}catch(e){}window.name="ENJIN_THEME="+t;})();</script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Section: Header Layanan Darurat -->
+    <header class="app-header">
+      <div class="header-left">
+        <a href="index.html" class="icon-btn" aria-label="Kembali ke Beranda">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </a>
+        <div>
+          <h1 class="header-title">Bantuan Darurat 24/7</h1>
+          <p class="header-subtitle">Roadside Assistance & Towing</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-badge status-badge--high">Siaga 24 Jam</span>
+        <button type="button" id="btn-theme-toggle" class="icon-btn theme-toggle-btn" aria-label="Ganti ke Mode Terang" title="Mode Terang"></button>
+      </div>
+    </header>
+
+    <!-- Section: Pilihan Layanan Darurat & Pelacakan Status -->
+    <main class="app-content">
+      <section class="card card--danger" aria-label="Informasi Darurat">
+        <span class="alert-badge">Layanan Cepat Darurat</span>
+        <h2 class="danger-card-title">
+          Kendaraan Mogok di Jalan?
+        </h2>
+        <p class="danger-card-desc">
+          Tim mekanik dan unit towing mitra ENJIN siap meluncur ke titik GPS Anda kapan saja.
+        </p>
+      </section>
+
+      <!-- Tombol Panggil Mekanik / Panggil Towing -->
+      <section class="list-stack" aria-label="Opsi Panggilan Darurat">
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <h3 class="workshop-name">Panggil Mekanik Darurat</h3>
+              <p class="workshop-address">Penanganan aki, jumper, ban, & pemeriksaan mesin ringan di lokasi.</p>
+            </div>
+            <span class="rating-pill">~12 mnt</span>
+          </div>
+          <button type="button" id="btn-call-mechanic" class="btn btn-primary">
+            Panggil Mekanik Sekarang
+          </button>
+        </article>
+
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <h3 class="workshop-name">Panggil Towing / Derek</h3>
+              <p class="workshop-address">Pengangkutan aman menuju bengkel mitra terdekat menggunakan flatbed.</p>
+            </div>
+            <span class="rating-pill">~18 mnt</span>
+          </div>
+          <button type="button" id="btn-call-towing" class="btn btn-secondary">
+            Panggil Towing Sekarang
+          </button>
+        </article>
+      </section>
+
+      <!-- Kartu Simulasi Pelacakan Status Bantuan (Tampil setelah tombol ditekan) -->
+      <section id="emergency-tracker" class="card card--elevated" style="display:none;" aria-label="Pelacakan Status Bantuan">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <span class="vehicle-label">Pelacakan Langsung</span>
+            <h3 id="tracker-service-title" class="section-title">Mekanik Darurat Menuju Lokasi</h3>
+          </div>
+          <span class="status-badge status-badge--warn">Aktif</span>
+        </div>
+        <p id="tracker-eta" class="tracker-eta">
+          Estimasi tiba: 12 menit
+        </p>
+
+        <div class="tracker-steps">
+          <div class="tracker-step is-active">
+            <span class="tracker-dot"></span>
+            <span>1. Permintaan darurat diterima sistem ENJIN</span>
+          </div>
+          <div class="tracker-step">
+            <span class="tracker-dot"></span>
+            <span>2. Unit mitra terdekat ditugaskan</span>
+          </div>
+          <div class="tracker-step">
+            <span class="tracker-dot"></span>
+            <span>3. Petugas dalam perjalanan ke lokasi Anda</span>
+          </div>
+          <div class="tracker-step">
+            <span class="tracker-dot"></span>
+            <span>4. Petugas tiba & memulai penanganan</span>
+          </div>
+        </div>
+
+        <button type="button" id="btn-cancel-emergency" class="btn btn-danger" style="margin-top:14px;">
+          Batalkan Permintaan
+        </button>
+      </section>
+    </main>
+
+    <!-- Section: Bottom Navigation Bar (5 Menu Tetap) -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <a href="index.html" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>Beranda</span>
+      </a>
+      <a href="riwayat.html" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span>Riwayat</span>
+      </a>
+      <a href="bengkel.html" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+        <span>Bengkel</span>
+      </a>
+      <a href="bantuan.html" class="nav-item is-active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Bantuan</span>
+      </a>
+      <button type="button" id="nav-akun-btn" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>Akun</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Section: Modal Profil Akun Pengguna -->
+  <div id="account-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Profil Akun">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 class="section-title">Akun Pengguna</h2>
+          <p class="header-subtitle">Budi Santoso • Member ENJIN</p>
+        </div>
+        <button type="button" id="close-account-modal" class="modal-close" aria-label="Tutup">✕</button>
+      </div>
+      <div class="card card--elevated">
+        <span class="vehicle-label">Kendaraan Terdaftar</span>
+        <p id="modal-vehicle-summary" style="font-size:14px; font-weight:600;"></p>
+      </div>
+      <button type="button" id="modal-theme-toggle" class="btn btn-secondary">Beralih ke Mode Terang (Light)</button>
+      <a href="kendaraan.html" class="btn btn-primary">Kelola Data Kendaraan</a>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
