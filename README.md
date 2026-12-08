@@ -59,4 +59,12 @@ Aplikasi ini dirancang dan dikembangkan oleh mahasiswa **Departemen Sistem Infor
 
 ---
 
+## SOURCE IMAGE
+
+# logo enjin
+
+**https://canva.link/023nlj6ozqar4m3**
+
+---
+
 *Dokumen ini disusun sebagai bagian dari dokumentasi kode sumber dan deskripsi ciptaan untuk pendaftaran Hak Cipta kategori Program Komputer (2026).*
