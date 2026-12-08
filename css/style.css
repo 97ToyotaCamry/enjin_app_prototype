@@ -1,19 +1,4 @@
-/* ==========================================================================
- * Nama Aplikasi : ENJIN - AI Vehicle Diagnostic & Service Platform
- * Nama Modul    : Stylesheet Utama (css/style.css)
- * Versi         : v1.3
- * Tim Pencipta  : Marvel Ardo Guritno, Raditya Yusuf Tri Arnindra,
- *                 Sayf Istighfarotul Jihad, Almer Muhammad Fahrizal
- * Deskripsi     : Mengatur tata letak mobile-first (max-width 430px),
- *                 dukungan penuh Dark Mode & Light Mode ([data-theme]),
- *                 palet aksen utama & sekunder Amber Orange (#FFAB22)
- *                 mengikuti warna logo resmi ENJIN, kartu urgensi,
- *                 dan navigasi bawah.
- * ========================================================================== */
 
-/* --------------------------------------------------------------------------
- * 1. Variabel Warna & Tipografi Global (Dark Mode Default & Light Mode)
- * -------------------------------------------------------------------------- */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
