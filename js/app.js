@@ -1,24 +1,7 @@
-/**
- * ============================================================================
- * Nama Aplikasi : ENJIN - AI Vehicle Diagnostic & Service Platform
- * Nama Modul    : Logika Aplikasi Utama (js/app.js)
- * Versi         : v1.1
- * Tim Pencipta  : Marvel Ardo Guritno, Raditya Yusuf Tri Arnindra,
- *                 Sayf Istighfarotul Jihad, Almer Muhammad Fahrizal
- * Deskripsi     : Mengelola state kendaraan pada localStorage, tema tampilan
- *                 Light & Dark Mode, alur percakapan interaktif Symptom
- *                 Checker AI, kalkulasi hasil diagnosis, simulasi booking
- *                 bengkel, pelacakan bantuan darurat 24/7, serta penyimpanan
- *                 otomatis ke Vehicle Service History.
- * ============================================================================
- */
 
 (function () {
   "use strict";
 
-  /* ------------------------------------------------------------------------
-   * Konstanta Kunci Penyimpanan & Data Bawaan
-   * ------------------------------------------------------------------------ */
   const STORAGE_KEYS = {
     VEHICLE: "enjin_vehicle_profile",
     DIAGNOSIS: "enjin_latest_diagnosis",
@@ -139,10 +122,7 @@
     localStorage.setItem(STORAGE_KEYS.VEHICLE, JSON.stringify(vehicleObj));
   }
 
-  /**
-   * Membentuk ringkasan teks kendaraan sesuai format kartu Beranda.
-   * Contoh: "Honda Civic 1.8 • 2018 • Manual • 45.000 km"
-   */
+
   function formatVehicleSummary(vehicle) {
     const engineShort = String(vehicle.engine || "1.8L").replace(/L$/i, "");
     return `${vehicle.brand} ${vehicle.model} ${engineShort} • ${vehicle.year} • ${vehicle.transmission} • ${vehicle.mileage} km`;
@@ -295,8 +275,7 @@
   }
 
   /**
-   * Menginisialisasi tombol pengubah tema Light & Dark Mode serta sinkronisasi
-   * saat berpindah halaman maupun tombol Back/Forward browser (bfcache).
+   *tombol dark light
    */
   function initThemeToggle() {
     applyTheme(getCurrentTheme(false));
@@ -376,9 +355,9 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
+  /* 
    * 1. Halaman Beranda (index.html)
-   * ------------------------------------------------------------------------ */
+   * -*/
 
   /**
    * Memuat data kendaraan aktif ke kartu profil kendaraan di Layar Beranda.
@@ -398,9 +377,9 @@
     if (mileageEl) mileageEl.textContent = `${vehicle.mileage} km`;
   }
 
-  /* ------------------------------------------------------------------------
+  /* 
    * 2. Halaman Data Kendaraan (kendaraan.html)
-   * ------------------------------------------------------------------------ */
+   * */
 
   /**
    * Mengisi form kendaraan dari localStorage dan menangani aksi tombol Simpan.
@@ -446,9 +425,9 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
+  /* 
    * 3. Halaman Diagnosa AI (diagnosa.html)
-   * ------------------------------------------------------------------------ */
+   * */
 
   /**
    * Menghitung hasil diagnosis AI berdasarkan jawaban pengguna pada chat.
@@ -648,13 +627,12 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
+  /* 
    * 4. Halaman Hasil Diagnosa (hasil-diagnosa.html)
-   * ------------------------------------------------------------------------ */
+   *  */
 
-  /**
-   * Menampilkan hasil kalkulasi diagnosa AI dan menyimpannya ke riwayat servis.
-   */
+  
+   
   function initResultPage() {
     const problemEl = document.getElementById("result-problem-title");
     if (!problemEl) return;
@@ -723,13 +701,11 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
+  /* 
    * 5. Halaman Bengkel Mitra (bengkel.html)
-   * ------------------------------------------------------------------------ */
+   *  */
 
-  /**
-   * Merender daftar bengkel mitra terdekat dan menangani konfirmasi booking instan.
-   */
+  
   function initWorkshopPage() {
     const listContainer = document.getElementById("workshop-list");
     if (!listContainer) return;
@@ -803,13 +779,11 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
+  /* 
    * 6. Halaman Bantuan Darurat 24/7 (bantuan.html)
-   * ------------------------------------------------------------------------ */
+   * */
 
-  /**
-   * Mengelola panggilan darurat mekanik/towing serta simulasi pelacakan status.
-   */
+  
   function initEmergencyPage() {
     const mechanicBtn = document.getElementById("btn-call-mechanic");
     const towingBtn = document.getElementById("btn-call-towing");
@@ -884,13 +858,11 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
+  /* 
    * 7. Halaman Riwayat Servis & Diagnosa (riwayat.html)
-   * ------------------------------------------------------------------------ */
+   * */
 
-  /**
-   * Memuat daftar riwayat servis & diagnosis kendaraan dari localStorage.
-   */
+  
   function initHistoryPage() {
     const container = document.getElementById("history-list");
     const filterButtons = document.querySelectorAll("[data-history-filter]");
